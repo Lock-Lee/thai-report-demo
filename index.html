@@ -171,7 +171,7 @@
       <div class="feat"><div class="ic">🌐</div><h3>หลายภาษา</h3><p>แม่แบบเดียวออกได้หลายภาษา แปลในตาราง ส่งออก/นำเข้า CSV ให้นักแปล</p></div>
       <div class="feat"><div class="ic">🔌</div><h3>แหล่งข้อมูล</h3><p>JSON, CSV, REST API, SQL (SQLite/Postgres/MySQL), master-detail, คอลัมน์คำนวณ, cache</p></div>
       <div class="feat"><div class="ic">🔐</div><h3>ผู้ใช้และสิทธิ์</h3><p>admin/editor/viewer, สิทธิ์ระดับโฟลเดอร์และรายรายงาน, ประวัติเวอร์ชันว่าใครแก้</p></div>
-      <div class="feat"><div class="ic">🧩</div><h3>API + เอกสารอัตโนมัติ</h3><p>ระบบอื่นส่งข้อมูลมาสร้าง PDF/Excel ได้ ทุกรายงานมีเอกสาร OpenAPI (Swagger) สร้างให้เองเมื่อบันทึก</p></div>
+      <div class="feat"><div class="ic">🧩</div><h3>API + เอกสารอัตโนมัติ</h3><p>ระบบอื่นส่งข้อมูลมาสร้าง PDF/Excel ได้ ทุกรายงานมีเอกสาร OpenAPI (หน้าเอกสาร Scalar) สร้างให้เองเมื่อบันทึก</p></div>
       <div class="feat"><div class="ic">⏰</div><h3>ตั้งเวลาส่งรายงาน</h3><p>cron, ส่งอีเมลแนบไฟล์หรือบันทึกลงโฟลเดอร์, ดูประวัติการส่ง</p></div>
     </div>
   </div>
@@ -195,7 +195,7 @@
 <section id="api" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
     <h2>ใช้จากระบบของคุณผ่าน API</h2>
-    <p class="sub">ออกแบบรายงานครั้งเดียว แล้วให้เว็บ แอป หรืองาน batch ส่งข้อมูลมาสร้างไฟล์ได้ทันที — ทุกรายงานที่บันทึกมี<strong>เอกสาร API (OpenAPI / Swagger) สร้างให้อัตโนมัติ</strong> บอกพารามิเตอร์ หน้าตาข้อมูลที่ต้องส่ง และกดทดลองเรียกได้ในหน้าเอกสาร</p>
+    <p class="sub">ออกแบบรายงานครั้งเดียว แล้วให้เว็บ แอป หรืองาน batch ส่งข้อมูลมาสร้างไฟล์ได้ทันที — ทุกรายงานที่บันทึกมี<strong>เอกสาร API (OpenAPI · Scalar) สร้างให้อัตโนมัติ</strong> บอกพารามิเตอร์ หน้าตาข้อมูลที่ต้องส่ง และกดทดลองเรียกได้ในหน้าเอกสาร</p>
     <div class="gal" style="margin-bottom:28px">
       <div class="txt"><h3>เอกสาร API ของแต่ละรายงาน</h3><p>กดปุ่ม <b>API</b> ใน Designer หรือบนการ์ดรายงาน ได้หน้าเอกสารพร้อมตัวอย่าง request ที่สร้างจากข้อมูลจริงของรายงาน นำไฟล์ <code>openapi.json</code> ไปสร้าง client ด้วย Postman, NSwag หรือ openapi-generator ได้</p>
         <p><a class="btn primary" href="api/" style="display:inline-flex">ดูตัวอย่างเอกสาร API →</a></p></div>

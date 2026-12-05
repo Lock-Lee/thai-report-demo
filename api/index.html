@@ -3,25 +3,33 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thai Report API — เอกสาร</title>
-<link rel="stylesheet" href="swagger-ui.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #fff; }
-  .swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag, .swagger-ui .opblock .opblock-summary-description { font-family: Sarabun, system-ui, sans-serif; }
-  .top { display: flex; gap: 14px; align-items: center; padding: 12px 20px; background: #0f172a; color: #e2e8f0; font: 600 15px Sarabun, system-ui, sans-serif; flex-wrap: wrap; }
-  .top a { color: #93c5fd; text-decoration: none; } .top .grow { flex: 1; }
-  .note { background: #fffbeb; color: #78350f; border-bottom: 1px solid #fde68a; padding: 10px 20px; font: 15px Sarabun, system-ui, sans-serif; }
-  .swagger-ui .topbar { display: none; }
+  body { margin: 0; }
+  .tr-top { position: sticky; top: 0; z-index: 1000; display: flex; gap: 14px; align-items: center; padding: 9px 18px; background: #0f172a; color: #e2e8f0; font: 600 14.5px Sarabun, system-ui, sans-serif; flex-wrap: wrap; }
+  .tr-top a { color: #93c5fd; text-decoration: none; } .tr-top .grow { flex: 1; }
+  .note { background: #fffbeb; color: #78350f; border-bottom: 1px solid #fde68a; padding: 9px 18px; font: 14.5px Sarabun, system-ui, sans-serif; }
 </style>
 </head>
 <body>
-<div class="top"><a href="../">← Thai Report</a><span class="grow"></span><a href="openapi.json" download>openapi.json</a></div>
-<div class="note">ตัวอย่างเอกสาร API ที่โปรแกรมสร้างให้อัตโนมัติจากรายงานตัวอย่าง (อ่านอย่างเดียว) — ในโปรแกรมจริงเปิดที่ <code>/api/docs</code> ทุกรายงานที่บันทึกมีเอกสารของตัวเอง และกด “Try it out” เรียกได้จริง</div>
-<div id="ui"></div>
-<script src="swagger-ui-bundle.js"></script>
+<div class="tr-top"><a href="../">← Thai Report</a><span class="grow"></span><a href="openapi.json" download>openapi.json</a></div>
+<div class="note">ตัวอย่างเอกสาร API ที่โปรแกรมสร้างให้อัตโนมัติจากรายงานตัวอย่าง (อ่านอย่างเดียว) — ในโปรแกรมจริงเปิดที่ <code>/api/docs</code> ทุกรายงานที่บันทึกมีเอกสารของตัวเอง และกดทดลองเรียกได้จริง</div>
+<div id="app"></div>
+<script src="scalar.js"></script>
 <script>
-  SwaggerUIBundle({ url: "openapi.json", dom_id: "#ui", deepLinking: true, filter: true, docExpansion: "list", defaultModelsExpandDepth: 0, supportedSubmitMethods: [] });
+  Scalar.createApiReference("#app", {
+    url: "openapi.json",
+    layout: "modern",
+    hideModels: true,
+    hideTestRequestButton: true, // demo only: there is no server behind this page
+    hideClientButton: true,
+    showDeveloperTools: "never",
+    agent: { disabled: true },
+    withDefaultFonts: false,
+    defaultHttpClient: { targetKey: "js", clientKey: "fetch" },
+    customCss: ".scalar-app, .light-mode, .dark-mode { --scalar-font: 'Sarabun', system-ui, sans-serif; --scalar-font-code: 'JetBrains Mono', ui-monospace, monospace; }",
+  });
 </script>
 </body>
 </html>
