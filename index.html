@@ -85,6 +85,24 @@
   .lightbox { position: fixed; inset: 0; background: #000c; display: none; place-items: center; z-index: 50; padding: 20px; cursor: zoom-out; }
   .lightbox.on { display: grid; }
   .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .tabs { display: inline-flex; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 26px; }
+  .tabs button { border: 0; background: none; font: inherit; font-weight: 700; padding: 9px 18px; border-radius: 9px; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--brand); color: #fff; }
+  .walk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .walk[hidden] { display: none; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .step .cap { padding: 16px 18px 14px; }
+  .step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: 14px; margin-right: 8px; }
+  .step h3 { display: inline; font-size: 18px; margin: 0; }
+  .step p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .step .shot2 { border-top: 1px solid var(--line); background: #f1f5f9; display: block; }
+  .step .shot2 img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .step .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .step .links a { font-size: 14px; font-weight: 700; text-decoration: none; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); }
+  .step .links a.p { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .flow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: -8px 0 26px; color: var(--muted); font-weight: 600; }
+  .flow span { background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 99px; color: var(--ink); }
+  @media (max-width: 860px) { .walk { grid-template-columns: 1fr; } }
   @media (max-width: 860px) {
     .hero-grid, .gal, .gal:nth-child(even), .install { grid-template-columns: 1fr; }
     .gal:nth-child(even) .txt { order: 0; }
@@ -103,6 +121,7 @@
     <nav>
       <a class="logo" href="#"><span>ร</span>Thai Report</a>
       <div class="grow"></div>
+      <a class="link" href="#customer">แม่แบบลูกค้า</a>
       <a class="link" href="#examples">ตัวอย่างรายงาน</a>
       <a class="link" href="#features">ความสามารถ</a>
       <a class="link" href="#screens">หน้าจอ</a>
@@ -115,7 +134,7 @@
         <p class="lead">ระบบออกแบบและสร้างรายงานแบบ Stimulsoft / JasperReports: ลากวางใน Designer, ดูผลสดด้วยข้อมูลจริง, ส่งออก PDF, Excel, Word, PowerPoint — ตัดคำไทย สระ วรรณยุกต์ ปี พ.ศ. และจำนวนเงินตัวอักษรถูกต้องโดยไม่ต้องตั้งค่า</p>
         <div class="btns">
           <a class="btn primary" href="#examples">ดูตัวอย่างรายงาน →</a>
-          <a class="btn ghost" href="#screens">ดูหน้าจอโปรแกรม</a>
+          <a class="btn ghost" href="#customer">แม่แบบลูกค้า → ไฟล์ + API</a>
         </div>
         <div class="stats">
           <div><b>12+</b><span>รูปแบบส่งออก</span></div>
@@ -128,7 +147,45 @@
   </div>
 </header>
 
-<section id="examples">
+<section id="customer">
+  <div class="wrap">
+    <h2>แม่แบบของลูกค้า → ไฟล์ + API ในไม่กี่นาที</h2>
+    <p class="sub">ลูกค้าส่งไฟล์ Excel หรือ PDF ที่ใช้อยู่มา อัปโหลดเข้าโปรแกรม ได้รายงานพร้อมใช้ ระบบอื่นเรียก API สร้างไฟล์ได้ทันที และมีเอกสาร API ให้เลย — ตัวอย่างนี้ทำจากโปรแกรมจริงทุกขั้น</p>
+    <div class="flow"><span>อัปโหลด .xlsx / .pdf</span>→<span>ได้รายงาน + ช่องข้อมูล</span>→<span>เรียก API ด้วยข้อมูลจริง</span>→<span>ได้ PDF / Excel / Word</span>+<span>เอกสาร API อัตโนมัติ</span></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-t="excel">จาก Excel (ใบเสนอราคา)</button>
+      <button role="tab" aria-selected="false" data-t="pdf">จาก PDF (แบบฟอร์ม)</button>
+    </div>
+    <div class="walk" id="walk-excel" role="tabpanel">
+      <article class="step"><div class="cap"><span class="n">1</span><h3>ไฟล์ Excel ของลูกค้า</h3><p>ใบเสนอราคาที่ลูกค้าใช้อยู่ ใส่ช่องข้อมูลเป็น <code>{customer}</code>, <code>{{customer}}</code> หรือ <code>${no}</code> และแถวรายการ <code>{#each items}</code> สูตรรวมเงินและ VAT ใช้สูตร Excel ปกติ</p>
+        <div class="links"><a href="walkthrough/customer-quotation.xlsx" download>ดาวน์โหลด Excel ต้นฉบับ</a></div></div>
+        <div class="shot2"><img src="walkthrough/1-excel-original.jpg" alt="Excelต้นฉบับของลูกค้า" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">2</span><h3>อัปโหลด → ได้รายงานทันที</h3><p>หน้าแรก → “นำเข้า Excel / PDF / JSON” ระบบอ่านแม่แบบ บอกช่องข้อมูลที่พบ (ลูกค้า, ที่อยู่, เลขที่, วันที่ และรายการสินค้า) พร้อมไฟล์ตัวอย่าง ลิงก์เอกสาร API และคำสั่ง curl ที่ใช้ได้เลย</p></div>
+        <div class="shot2"><img src="walkthrough/2-excel-import.jpg" alt="หน้าต่างผลการนำเข้า" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">3</span><h3>ระบบของคุณส่งข้อมูลมา → ได้ไฟล์</h3><p>เรียก <code>POST /api/reports/quotation-template/render</code> พร้อมข้อมูลลูกค้าและรายการสินค้า ได้ใบเสนอราคาหน้าตาเหมือนต้นฉบับ แถวรายการขยายตามข้อมูล ยอดรวมและ VAT 7% คำนวณให้</p>
+        <div class="links"><a class="p" href="walkthrough/quotation-QT-2026-0142.pdf">PDF ที่ได้</a><a href="walkthrough/quotation-QT-2026-0142.xlsx">Excel ที่ได้</a></div></div>
+        <div class="shot2"><img src="walkthrough/3-excel-result.jpg" alt="ไฟล์ที่สร้างจากข้อมูลจริง" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">4</span><h3>เอกสาร API สร้างให้อัตโนมัติ</h3><p>แม่แบบที่นำเข้ามีเอกสาร API ของตัวเองทันที บอกช่องข้อมูลที่ต้องส่ง พร้อมตัวอย่างโค้ดหลายภาษา และปุ่มทดลองเรียกในโปรแกรมจริง</p>
+        <div class="links"><a class="p" href="api/#tag/quotation-template-quotation-template">เปิดเอกสาร API ของแม่แบบนี้</a></div></div>
+        <div class="shot2"><img src="walkthrough/4-excel-api-docs.jpg" alt="เอกสาร API ของแม่แบบที่นำเข้า" loading="lazy"></div></article>
+    </div>
+    <div class="walk" id="walk-pdf" role="tabpanel" hidden>
+      <article class="step"><div class="cap"><span class="n">1</span><h3>ไฟล์ PDF ของลูกค้า</h3><p>แบบฟอร์ม PDF ของหน่วยงาน (มีช่องกรอก) ใช้หน้าเดิมเป็นพื้นหลัง ไม่ต้องวาดใหม่</p>
+        <div class="links"><a href="walkthrough/customer-form.pdf" download>ดาวน์โหลด PDF ต้นฉบับ</a></div></div>
+        <div class="shot2"><img src="walkthrough/1-pdf-original.jpg" alt="PDFต้นฉบับของลูกค้า" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">2</span><h3>อัปโหลด → ได้รายงานทันที</h3><p>หน้าแรก → “นำเข้า Excel / PDF / JSON” ระบบอ่านแม่แบบ บอกช่องข้อมูลที่พบ (ชื่อ, ตำแหน่ง, เงินเดือน, วันที่เริ่มงาน, พนักงานประจำ, หมายเหตุ) พร้อมไฟล์ตัวอย่าง ลิงก์เอกสาร API และคำสั่ง curl ที่ใช้ได้เลย</p></div>
+        <div class="shot2"><img src="walkthrough/2-pdf-import.jpg" alt="หน้าต่างผลการนำเข้า" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">3</span><h3>ระบบของคุณส่งข้อมูลมา → ได้ไฟล์</h3><p>เรียก <code>POST /api/reports/employment-form/render</code> ข้อมูลถูกพิมพ์ลงช่องตรงตำแหน่งเดิม ช่องติ๊กเป็น ✓ ไฟล์ที่ได้ยังคมชัดแบบเวกเตอร์เหมือนต้นฉบับ</p>
+        <div class="links"><a class="p" href="walkthrough/employment-certificate.pdf">PDF ที่ได้</a></div></div>
+        <div class="shot2"><img src="walkthrough/3-pdf-result.jpg" alt="ไฟล์ที่สร้างจากข้อมูลจริง" loading="lazy"></div></article>
+      <article class="step"><div class="cap"><span class="n">4</span><h3>เอกสาร API สร้างให้อัตโนมัติ</h3><p>แม่แบบที่นำเข้ามีเอกสาร API ของตัวเองทันที บอกช่องข้อมูลที่ต้องส่ง พร้อมตัวอย่างโค้ดหลายภาษา และปุ่มทดลองเรียกในโปรแกรมจริง</p>
+        <div class="links"><a class="p" href="api/#tag/employment-form-employment-form">เปิดเอกสาร API ของแม่แบบนี้</a></div></div>
+        <div class="shot2"><img src="walkthrough/4-pdf-api-docs.jpg" alt="เอกสาร API ของแม่แบบที่นำเข้า" loading="lazy"></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="examples" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
     <h2>ตัวอย่างรายงาน — เปิดดูได้เลย</h2>
     <p class="sub">ทุกไฟล์ด้านล่างสร้างจากโปรแกรมจริง เปิดตัวดูรายงาน (ค้นหา, ซูม, สารบัญ) หรือดาวน์โหลด PDF / Excel ไปลองเปิด</p>
@@ -155,7 +212,7 @@
   </div>
 </section>
 
-<section id="features" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+<section id="features">
   <div class="wrap">
     <h2>ความสามารถ</h2>
     <p class="sub">ครบแบบโปรแกรมรายงานเชิงพาณิชย์ และเพิ่มสิ่งที่งานในไทยต้องใช้</p>
@@ -177,7 +234,7 @@
   </div>
 </section>
 
-<section id="screens">
+<section id="screens" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
     <h2>หน้าจอโปรแกรม</h2>
     <p class="sub">ภาพจากโปรแกรมจริง (คลิกที่ภาพเพื่อขยาย)</p>
@@ -192,7 +249,7 @@
   </div>
 </section>
 
-<section id="api" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+<section id="api">
   <div class="wrap">
     <h2>ใช้จากระบบของคุณผ่าน API</h2>
     <p class="sub">ออกแบบรายงานครั้งเดียว แล้วให้เว็บ แอป หรืองาน batch ส่งข้อมูลมาสร้างไฟล์ได้ทันที — ทุกรายงานที่บันทึกมี<strong>เอกสาร API (OpenAPI · Scalar) สร้างให้อัตโนมัติ</strong> บอกพารามิเตอร์ หน้าตาข้อมูลที่ต้องส่ง และกดทดลองเรียกได้ในหน้าเอกสาร</p>
@@ -235,7 +292,7 @@ open("invoice.docx", "wb").write(urllib.request.urlopen(req).read())</pre></div>
   </div>
 </section>
 
-<section>
+<section style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
     <h2>เทียบกับโปรแกรมรายงานยอดนิยม</h2>
     <p class="sub">สิ่งที่งานในไทยใช้บ่อย</p>
@@ -255,7 +312,7 @@ open("invoice.docx", "wb").write(urllib.request.urlopen(req).read())</pre></div>
   </div>
 </section>
 
-<section id="install" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+<section id="install">
   <div class="wrap">
     <h2>ติดตั้งในเครื่อง</h2>
     <p class="sub">ต้องมี <a href="https://bun.sh">Bun</a> และ Google Chrome (หรือ Edge) — หน้านี้เป็นเดโม โปรแกรมเต็มรันเป็นเซิร์ฟเวอร์ในเครื่องหรือในองค์กร</p>
@@ -283,7 +340,11 @@ bun run start</pre></div>
 <div class="lightbox" id="lb"><img alt=""></div>
 <script>
   const lb = document.getElementById("lb");
-  document.querySelectorAll(".gal .img img, .shot img").forEach((img) => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on"); }));
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+    document.querySelectorAll(".walk").forEach((w) => { w.hidden = w.id !== "walk-" + b.dataset.t; });
+  }));
+  document.querySelectorAll(".gal .img img, .shot img, .step .shot2 img").forEach((img) => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on"); }));
   lb.addEventListener("click", () => lb.classList.remove("on"));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("on"); });
 </script>

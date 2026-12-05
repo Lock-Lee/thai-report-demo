@@ -21,6 +21,14 @@
  ],
  "tags": [
   {
+   "name": "employment-form (employment-form)",
+   "description": "พื้นหลังจาก PDF ต้นฉบับ"
+  },
+  {
+   "name": "quotation-template (quotation-template)",
+   "description": "นำเข้าจาก Excel"
+  },
+  {
    "name": "ยอดขายรายจังหวัด (province)",
    "description": "แผนที่ประเทศไทยรายจังหวัดและรายภาค พร้อมข้อความ rich text · โฟลเดอร์: ตัวอย่าง"
   },
@@ -38,6 +46,680 @@
   }
  ],
  "paths": {
+  "/api/reports/employment-form/render": {
+   "post": {
+    "tags": [
+     "employment-form (employment-form)"
+    ],
+    "operationId": "render_employment_form",
+    "summary": "สร้าง “employment-form” จากข้อมูลที่ส่งมา",
+    "description": "พื้นหลังจาก PDF ต้นฉบับ\n\nส่ง `data` เพื่อใช้ข้อมูลของคุณเอง หรือไม่ส่งเพื่อใช้ข้อมูลที่รายงานตั้งไว้",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "format": {
+          "type": "string",
+          "enum": [
+           "pdf",
+           "pdfa",
+           "xlsx",
+           "ods",
+           "docx",
+           "pptx",
+           "csv",
+           "txt",
+           "html",
+           "png",
+           "jpg"
+          ],
+          "default": "pdf",
+          "description": "pdfa = PDF/A-2b สำหรับเก็บถาวร"
+         },
+         "params": {
+          "type": "object",
+          "description": "พารามิเตอร์ของรายงาน",
+          "properties": {},
+          "required": []
+         },
+         "data": {
+          "type": "object",
+          "description": "แถวข้อมูลแยกตามชื่อแหล่งข้อมูล (data) ใช้แทนข้อมูลที่รายงานโหลดเอง แหล่งที่ไม่ได้ส่งมา รายงานโหลดตามปกติ",
+          "properties": {
+           "data": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “data” (inline)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "full_name": {
+               "type": "string",
+               "examples": [
+                "full name"
+               ]
+              },
+              "position": {
+               "type": "string",
+               "examples": [
+                "position"
+               ]
+              },
+              "salary": {
+               "type": "string",
+               "examples": [
+                "salary"
+               ]
+              },
+              "start_date": {
+               "type": "string",
+               "examples": [
+                "start_date"
+               ]
+              },
+              "permanent": {
+               "type": "boolean"
+              },
+              "note": {
+               "type": "string",
+               "examples": [
+                "note"
+               ]
+              }
+             }
+            }
+           }
+          },
+          "additionalProperties": false
+         },
+         "filename": {
+          "type": "string",
+          "description": "ชื่อไฟล์ที่ต้องการ"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "layout",
+           "data"
+          ],
+          "description": "Excel/CSV: หน้าตาเหมือนรายงาน หรือตารางข้อมูลล้วน"
+         },
+         "sign": {
+          "type": "boolean",
+          "description": "ลงลายมือชื่อดิจิทัล (ต้องตั้ง SIGN_P12 ที่เซิร์ฟเวอร์)"
+         }
+        }
+       },
+       "example": {
+        "format": "pdf",
+        "data": {
+         "data": [
+          {
+           "full_name": "full name",
+           "position": "position",
+           "salary": "salary",
+           "start_date": "start_date",
+           "permanent": true,
+           "note": "note"
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/render/employment-form/{format}": {
+   "get": {
+    "tags": [
+     "employment-form (employment-form)"
+    ],
+    "operationId": "download_employment_form",
+    "summary": "ลิงก์ดาวน์โหลด “employment-form” (ใช้ข้อมูลที่รายงานตั้งไว้)",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pdf",
+        "pdfa",
+        "xlsx",
+        "ods",
+        "docx",
+        "pptx",
+        "csv",
+        "txt",
+        "html",
+        "png",
+        "jpg"
+       ],
+       "default": "pdf"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "layout",
+        "data"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/reports/quotation-template/render": {
+   "post": {
+    "tags": [
+     "quotation-template (quotation-template)"
+    ],
+    "operationId": "render_quotation_template",
+    "summary": "สร้าง “quotation-template” จากข้อมูลที่ส่งมา",
+    "description": "นำเข้าจาก Excel\n\nส่ง `data` เพื่อใช้ข้อมูลของคุณเอง หรือไม่ส่งเพื่อใช้ข้อมูลที่รายงานตั้งไว้",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "format": {
+          "type": "string",
+          "enum": [
+           "pdf",
+           "pdfa",
+           "xlsx",
+           "ods",
+           "docx",
+           "pptx",
+           "csv",
+           "txt",
+           "html",
+           "png",
+           "jpg"
+          ],
+          "default": "pdf",
+          "description": "pdfa = PDF/A-2b สำหรับเก็บถาวร"
+         },
+         "params": {
+          "type": "object",
+          "description": "พารามิเตอร์ของรายงาน",
+          "properties": {},
+          "required": []
+         },
+         "data": {
+          "type": "object",
+          "description": "แถวข้อมูลแยกตามชื่อแหล่งข้อมูล (data) ใช้แทนข้อมูลที่รายงานโหลดเอง แหล่งที่ไม่ได้ส่งมา รายงานโหลดตามปกติ",
+          "properties": {
+           "data": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “data” (inline)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "customer": {
+               "type": "string",
+               "examples": [
+                "customer 1"
+               ]
+              },
+              "no": {
+               "type": "string",
+               "examples": [
+                "no 1"
+               ]
+              },
+              "address": {
+               "type": "string",
+               "examples": [
+                "address 1"
+               ]
+              },
+              "date": {
+               "type": "string",
+               "format": "date",
+               "examples": [
+                "2026-12-01"
+               ]
+              },
+              "items": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "name": {
+                  "type": "string",
+                  "examples": [
+                   "name 1"
+                  ]
+                 },
+                 "qty": {
+                  "type": "number",
+                  "examples": [
+                   100
+                  ]
+                 },
+                 "price": {
+                  "type": "number",
+                  "examples": [
+                   100
+                  ]
+                 },
+                 "amount": {
+                  "type": "number",
+                  "examples": [
+                   100
+                  ]
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "additionalProperties": false
+         },
+         "filename": {
+          "type": "string",
+          "description": "ชื่อไฟล์ที่ต้องการ"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "layout",
+           "data"
+          ],
+          "description": "Excel/CSV: หน้าตาเหมือนรายงาน หรือตารางข้อมูลล้วน"
+         },
+         "sign": {
+          "type": "boolean",
+          "description": "ลงลายมือชื่อดิจิทัล (ต้องตั้ง SIGN_P12 ที่เซิร์ฟเวอร์)"
+         }
+        }
+       },
+       "example": {
+        "format": "pdf",
+        "data": {
+         "data": [
+          {
+           "customer": "customer 1",
+           "no": "no 1",
+           "address": "address 1",
+           "date": "2026-12-01",
+           "items": [
+            {
+             "name": "name 1",
+             "qty": 100,
+             "price": 100,
+             "amount": 100
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/render/quotation-template/{format}": {
+   "get": {
+    "tags": [
+     "quotation-template (quotation-template)"
+    ],
+    "operationId": "download_quotation_template",
+    "summary": "ลิงก์ดาวน์โหลด “quotation-template” (ใช้ข้อมูลที่รายงานตั้งไว้)",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pdf",
+        "pdfa",
+        "xlsx",
+        "ods",
+        "docx",
+        "pptx",
+        "csv",
+        "txt",
+        "html",
+        "png",
+        "jpg"
+       ],
+       "default": "pdf"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "layout",
+        "data"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
   "/api/reports/province/render": {
    "post": {
     "tags": [

@@ -4,6 +4,7 @@
 
 **เปิดดู: https://lock-lee.github.io/thai-report-demo/**
 
+- ขั้นตอนใช้แม่แบบของลูกค้า (Excel / PDF): อัปโหลด → ได้รายงาน → เรียก API สร้างไฟล์ → เอกสาร API อัตโนมัติ
 - ตัวอย่างรายงานที่สร้างจากโปรแกรมจริง: เปิดดูบนเว็บ ดาวน์โหลด PDF / Excel ได้
 - ภาพหน้าจอ Designer, Viewer, แดชบอร์ด, แก้ไขพร้อมกันแบบสด, แปลภาษา
 - ใช้ผ่าน API: ตัวอย่างโค้ด curl / JavaScript / Python และ[ตัวอย่างเอกสาร OpenAPI ที่สร้างอัตโนมัติ](https://lock-lee.github.io/thai-report-demo/api/)
