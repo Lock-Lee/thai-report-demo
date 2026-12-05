@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "sales",
+    "title": "รายงานยอดขายตามภูมิภาค",
+    "pages": 5,
+    "files": [
+      "sales.html",
+      "sales.pdf",
+      "sales.xlsx"
+    ]
+  },
+  {
+    "slug": "invoice",
+    "title": "ใบแจ้งหนี้/ใบกำกับภาษี",
+    "pages": 3,
+    "files": [
+      "invoice.html",
+      "invoice.pdf",
+      "invoice.xlsx"
+    ]
+  },
+  {
+    "slug": "invoice-en",
+    "title": "Invoice (English, same template)",
+    "pages": 3,
+    "files": [
+      "invoice-en.html",
+      "invoice-en.pdf",
+      "invoice-en.xlsx"
+    ]
+  },
+  {
+    "slug": "province",
+    "title": "ยอดขายรายจังหวัด/อำเภอ (แผนที่)",
+    "pages": 2,
+    "files": [
+      "province.html",
+      "province.pdf",
+      "province.xlsx"
+    ]
+  },
+  {
+    "slug": "quotation",
+    "title": "ใบเสนอราคา (สร้างจาก Excel ของลูกค้า)",
+    "pages": 1,
+    "files": [
+      "quotation.html",
+      "quotation.pdf",
+      "quotation.xlsx"
+    ]
+  },
+  {
+    "slug": "form",
+    "title": "หนังสือรับรองการทำงาน (กรอกทับ PDF ต้นฉบับ)",
+    "pages": 1,
+    "files": [
+      "form.html",
+      "form.pdf"
+    ]
+  }
+]

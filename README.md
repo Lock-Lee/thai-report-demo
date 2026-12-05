@@ -1,0 +1,11 @@
+# Thai Report — demo
+
+หน้าเดโมของ **Thai Report** ระบบออกแบบรายงานภาษาไทยแบบ Stimulsoft / JasperReports
+
+**เปิดดู: https://lock-lee.github.io/thai-report-demo/**
+
+- ตัวอย่างรายงานที่สร้างจากโปรแกรมจริง: เปิดดูบนเว็บ ดาวน์โหลด PDF / Excel ได้
+- ภาพหน้าจอ Designer, Viewer, แดชบอร์ด, แก้ไขพร้อมกันแบบสด, แปลภาษา
+
+หน้านี้เป็นหน้าเว็บนิ่ง (static) โปรแกรมเต็มรันเป็นเซิร์ฟเวอร์ด้วย Bun
+ข้อมูลในตัวอย่างเป็นข้อมูลสมมติ · ขอบเขตแผนที่: OpenGISData-Thailand (CC BY 4.0) · ฟอนต์ Sarabun (OFL)

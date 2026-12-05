@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thai Report — ระบบออกแบบรายงานภาษาไทย</title>
+<meta name="description" content="ระบบออกแบบและสร้างรายงานแบบ Stimulsoft / JasperReports ที่ภาษาไทยถูกต้อง: Designer, Viewer, Dashboard, PDF/Excel/Word, แผนที่ประเทศไทย, แก้ไขพร้อมกันแบบสด">
+<meta property="og:title" content="Thai Report — ระบบออกแบบรายงานภาษาไทย">
+<meta property="og:description" content="ออกแบบรายงาน ใบแจ้งหนี้ แดชบอร์ด ส่งออก PDF/Excel/Word ภาษาไทยถูกต้อง">
+<meta property="og:image" content="img/designer.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f7fb; --panel: #fff; --ink: #0f172a; --muted: #5b6475; --line: #e3e7ef;
+    --brand: #2563eb; --brand-ink: #fff; --accent: #0f766e; --hero1: #0b1220; --hero2: #14213d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1020; --panel: #121a2e; --ink: #e8edf7; --muted: #9aa6bd; --line: #24304a; --hero1: #070b16; --hero2: #101a33; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Sarabun, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; }
+  a { color: var(--brand); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: radial-gradient(1200px 500px at 80% -10%, #1d4ed855, transparent), linear-gradient(160deg, var(--hero1), var(--hero2)); color: #e8edf7; padding: 22px 0 64px; }
+  nav { display: flex; align-items: center; gap: 22px; margin-bottom: 56px; }
+  nav .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: #fff; text-decoration: none; }
+  nav .logo span { width: 32px; height: 32px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; font-size: 17px; }
+  nav .grow { flex: 1; }
+  nav a.link { color: #c7d2e5; text-decoration: none; font-size: 15px; }
+  nav a.link:hover { color: #fff; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
+  h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.5px; }
+  h1 em { font-style: normal; color: #93c5fd; }
+  .lead { font-size: 19px; color: #c7d2e5; margin: 0 0 28px; max-width: 34em; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 16px; border: 1px solid transparent; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.ghost { border-color: #ffffff33; color: #e8edf7; }
+  .btn:hover { filter: brightness(1.08); }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid #ffffff22; box-shadow: 0 30px 80px #0008; background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .stats { display: flex; gap: 28px; margin-top: 34px; flex-wrap: wrap; }
+  .stats b { display: block; font-size: 26px; color: #fff; }
+  .stats span { color: #9fb0cc; font-size: 14px; }
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0 0 10px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); margin: 0 0 36px; max-width: 46em; }
+  .reports { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { margin: 0; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+  .card .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 12.5px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); padding: 2px 9px; border-radius: 99px; font-weight: 600; }
+  .card .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .card .row a { font-size: 14.5px; font-weight: 700; text-decoration: none; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); }
+  .card .row a.open { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .card .row a:hover { border-color: var(--brand); }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .feat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 18px 16px; }
+  .feat .ic { font-size: 22px; }
+  .feat h3 { margin: 6px 0 4px; font-size: 17px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .gallery { display: grid; gap: 40px; }
+  .gal { display: grid; grid-template-columns: 1fr 1.6fr; gap: 32px; align-items: center; }
+  .gal:nth-child(even) { grid-template-columns: 1.6fr 1fr; }
+  .gal:nth-child(even) .txt { order: 2; }
+  .gal .txt h3 { font-size: 23px; margin: 0 0 8px; }
+  .gal .txt p { color: var(--muted); margin: 0 0 10px; }
+  .gal .txt ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .gal .img { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 16px 40px #0f172a22; }
+  .gal .img img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  table.cmp { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); font-size: 15.5px; }
+  table.cmp th, table.cmp td { padding: 11px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.cmp th { background: color-mix(in srgb, var(--brand) 8%, var(--panel)); font-weight: 700; }
+  table.cmp td:first-child { font-weight: 600; }
+  .ok { color: #16a34a; font-weight: 700; }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  pre { background: #0b1220; color: #dbe4f3; padding: 16px 18px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
+  footer { padding: 36px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .lightbox { position: fixed; inset: 0; background: #000c; display: none; place-items: center; z-index: 50; padding: 20px; cursor: zoom-out; }
+  .lightbox.on { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  @media (max-width: 860px) {
+    .hero-grid, .gal, .gal:nth-child(even), .install { grid-template-columns: 1fr; }
+    .gal:nth-child(even) .txt { order: 0; }
+    nav a.link { display: none; }
+    nav { margin-bottom: 32px; }
+    section { padding: 52px 0; }
+    .wrap { padding: 0 16px; }
+    table.cmp { font-size: 14px; }
+    .cmpwrap { overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><span>ร</span>Thai Report</a>
+      <div class="grow"></div>
+      <a class="link" href="#examples">ตัวอย่างรายงาน</a>
+      <a class="link" href="#features">ความสามารถ</a>
+      <a class="link" href="#screens">หน้าจอ</a>
+      <a class="link" href="#install">ติดตั้ง</a>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1>ออกแบบรายงาน<br><em>ภาษาไทยถูกต้อง</em> ตั้งแต่แรก</h1>
+        <p class="lead">ระบบออกแบบและสร้างรายงานแบบ Stimulsoft / JasperReports: ลากวางใน Designer, ดูผลสดด้วยข้อมูลจริง, ส่งออก PDF, Excel, Word, PowerPoint — ตัดคำไทย สระ วรรณยุกต์ ปี พ.ศ. และจำนวนเงินตัวอักษรถูกต้องโดยไม่ต้องตั้งค่า</p>
+        <div class="btns">
+          <a class="btn primary" href="#examples">ดูตัวอย่างรายงาน →</a>
+          <a class="btn ghost" href="#screens">ดูหน้าจอโปรแกรม</a>
+        </div>
+        <div class="stats">
+          <div><b>12+</b><span>รูปแบบส่งออก</span></div>
+          <div><b>928</b><span>อำเภอบนแผนที่</span></div>
+          <div><b>50+</b><span>ฟังก์ชันในสูตร</span></div>
+        </div>
+      </div>
+      <div class="shot"><img src="img/designer.jpg" alt="หน้าจอ Designer ออกแบบรายงานยอดขาย พร้อมพรีวิวสดด้านขวา" width="2160" height="1290"></div>
+    </div>
+  </div>
+</header>
+
+<section id="examples">
+  <div class="wrap">
+    <h2>ตัวอย่างรายงาน — เปิดดูได้เลย</h2>
+    <p class="sub">ทุกไฟล์ด้านล่างสร้างจากโปรแกรมจริง เปิดตัวดูรายงาน (ค้นหา, ซูม, สารบัญ) หรือดาวน์โหลด PDF / Excel ไปลองเปิด</p>
+    <div class="reports" id="reports">
+      <article class="card"><div class="tags"><span class="tag">กลุ่มข้อมูล</span><span class="tag">กราฟ</span><span class="tag">drill-down</span></div>
+        <h3>รายงานยอดขายตามภูมิภาค</h3><p>จัดกลุ่มตามภาค มียอดรวมกลุ่ม/ยอดรวมทั้งสิ้น, กราฟแท่งและโดนัท, สารบัญ (bookmark), หัวตารางซ้ำทุกหน้า</p>
+        <div class="row"><a class="open" href="reports/sales.html">เปิดดู</a><a href="reports/sales.pdf">PDF</a><a href="reports/sales.xlsx">Excel</a></div></article>
+      <article class="card"><div class="tags"><span class="tag">master-detail</span><span class="tag">QR / บาร์โค้ด</span><span class="tag">bahtText</span></div>
+        <h3>ใบแจ้งหนี้ / ใบกำกับภาษี</h3><p>หนึ่งใบต่อหน้า, VAT 7%, จำนวนเงินตัวอักษรภาษาไทย, ช่องลายเซ็นอยู่ท้ายหน้าเสมอ</p>
+        <div class="row"><a class="open" href="reports/invoice.html">เปิดดู</a><a href="reports/invoice.pdf">PDF</a><a href="reports/invoice.xlsx">Excel</a></div></article>
+      <article class="card"><div class="tags"><span class="tag">แปลภาษา</span><span class="tag">template เดียว</span></div>
+        <h3>Invoice ภาษาอังกฤษ</h3><p>แม่แบบเดียวกับใบแจ้งหนี้ไทย เลือกภาษา English แล้วได้ข้อความ, จำนวนเงินตัวอักษร (“One thousand… baht”) และวันที่ ค.ศ. ให้เอง</p>
+        <div class="row"><a class="open" href="reports/invoice-en.html">เปิดดู</a><a href="reports/invoice-en.pdf">PDF</a><a href="reports/invoice-en.xlsx">Excel</a></div></article>
+      <article class="card"><div class="tags"><span class="tag">แผนที่</span><span class="tag">77 จังหวัด</span><span class="tag">928 อำเภอ</span></div>
+        <h3>ยอดขายรายจังหวัด / รายอำเภอ</h3><p>แผนที่ประเทศไทยระบายสีตามยอดขาย ทั้งระดับจังหวัด ภาค และอำเภอ (ซูมเฉพาะกรุงเทพฯ / เชียงใหม่) พร้อม rich text</p>
+        <div class="row"><a class="open" href="reports/province.html">เปิดดู</a><a href="reports/province.pdf">PDF</a><a href="reports/province.xlsx">Excel</a></div></article>
+      <article class="card"><div class="tags"><span class="tag">นำเข้า Excel</span><span class="tag">สูตร → ยอดรวม</span></div>
+        <h3>ใบเสนอราคา (จาก Excel ของลูกค้า)</h3><p>ลูกค้าส่งไฟล์ Excel ที่มี <code>{ชื่อลูกค้า}</code> และแถว <code>{#each items}</code> มา ระบบแปลงเป็นรายงานให้ รวมสูตร SUM/VAT</p>
+        <div class="row"><a class="open" href="reports/quotation.html">เปิดดู</a><a href="reports/quotation.pdf">PDF</a><a href="reports/quotation-template.xlsx">Excel ต้นฉบับ</a></div></article>
+      <article class="card"><div class="tags"><span class="tag">นำเข้า PDF</span><span class="tag">form fields</span></div>
+        <h3>หนังสือรับรอง (กรอกทับ PDF ต้นฉบับ)</h3><p>ใช้ PDF แบบฟอร์มของหน่วยงานเป็นพื้นหลัง ช่องกรอกถูกวางให้ตรงตำแหน่งเอง ไฟล์ที่ออกยังคมชัดแบบเวกเตอร์</p>
+        <div class="row"><a class="open" href="reports/form.html">เปิดดู</a><a href="reports/form.pdf">PDF</a><a href="reports/employment-form.pdf">PDF ต้นฉบับ</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+  <div class="wrap">
+    <h2>ความสามารถ</h2>
+    <p class="sub">ครบแบบโปรแกรมรายงานเชิงพาณิชย์ และเพิ่มสิ่งที่งานในไทยต้องใช้</p>
+    <div class="features">
+      <div class="feat"><div class="ic">✍️</div><h3>Designer ลากวาง</h3><p>Bands ครบชุด, smart guides, ตาราง, crosstab, subreport, กราฟ, บาร์โค้ดกว่า 100 ชนิด, rich text, undo/redo</p></div>
+      <div class="feat"><div class="ic">👁️</div><h3>พรีวิวสดด้วยข้อมูลจริง</h3><p>เห็นผลทันทีขณะออกแบบ, สูตรมี autocomplete และบอก error ก่อนรัน</p></div>
+      <div class="feat"><div class="ic">🇹🇭</div><h3>ภาษาไทยในตัว</h3><p>ตัดคำไทยด้วยพจนานุกรม, ปี พ.ศ., <code>bahtText</code>, เลขไทย, ฟอนต์ Sarabun ฝังใน PDF</p></div>
+      <div class="feat"><div class="ic">📤</div><h3>ส่งออกทุกแบบ</h3><p>PDF, PDF/A-2b, PDF ลายเซ็นดิจิทัล, Excel (หน้าตาเหมือนรายงาน/ข้อมูลล้วน), ODS, Word, PowerPoint, CSV, รูปภาพ</p></div>
+      <div class="feat"><div class="ic">📥</div><h3>นำเข้าแม่แบบลูกค้า</h3><p>ไฟล์ Excel หรือ PDF ที่ลูกค้าใช้อยู่ แปลงเป็นรายงานได้ในคลิกเดียว</p></div>
+      <div class="feat"><div class="ic">🗺️</div><h3>แผนที่ประเทศไทย</h3><p>จังหวัด, ภาค, อำเภอ/เขต จับคู่ชื่อไทย/อังกฤษ/รหัสให้เอง</p></div>
+      <div class="feat"><div class="ic">📊</div><h3>แดชบอร์ด</h3><p>KPI, gauge, กราฟ, pivot, แผนที่ คลิกกราฟเพื่อกรองข้ามทุก widget, รีเฟรชอัตโนมัติ</p></div>
+      <div class="feat"><div class="ic">👥</div><h3>แก้ไขพร้อมกันแบบสด</h3><p>เห็นเคอร์เซอร์และงานของเพื่อนร่วมทีม, undo ย้อนเฉพาะของตัวเอง, งานไม่หายแม้เซิร์ฟเวอร์รีสตาร์ท</p></div>
+      <div class="feat"><div class="ic">🌐</div><h3>หลายภาษา</h3><p>แม่แบบเดียวออกได้หลายภาษา แปลในตาราง ส่งออก/นำเข้า CSV ให้นักแปล</p></div>
+      <div class="feat"><div class="ic">🔌</div><h3>แหล่งข้อมูล</h3><p>JSON, CSV, REST API, SQL (SQLite/Postgres/MySQL), master-detail, คอลัมน์คำนวณ, cache</p></div>
+      <div class="feat"><div class="ic">🔐</div><h3>ผู้ใช้และสิทธิ์</h3><p>admin/editor/viewer, สิทธิ์ระดับโฟลเดอร์และรายรายงาน, ประวัติเวอร์ชันว่าใครแก้</p></div>
+      <div class="feat"><div class="ic">⏰</div><h3>ตั้งเวลาส่งรายงาน</h3><p>cron, ส่งอีเมลแนบไฟล์หรือบันทึกลงโฟลเดอร์, ดูประวัติการส่ง</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>หน้าจอโปรแกรม</h2>
+    <p class="sub">ภาพจากโปรแกรมจริง (คลิกที่ภาพเพื่อขยาย)</p>
+    <div class="gallery">
+      <div class="gal"><div class="txt"><h3>Designer</h3><p>ลากช่องข้อมูลจากแผงซ้ายลงบนรายงาน ปรับคุณสมบัติด้านขวา พรีวิวอัปเดตเองขณะแก้</p><ul><li>ข้อมูลจริงบน canvas</li><li>เส้นช่วยจัดแนว, snap to grid</li><li>สไตล์ตั้งชื่อ, สไตล์ตามเงื่อนไข</li></ul></div><div class="img"><img src="img/designer.jpg" alt="Designer" loading="lazy" width="2160" height="1290"></div></div>
+      <div class="gal"><div class="txt"><h3>แก้ไขพร้อมกันแบบสด</h3><p>เปิดรายงานเดียวกันหลายคน เห็นเคอร์เซอร์และกรอบที่อีกคนเลือก พร้อมชื่อ การแก้ไขขึ้นทันที</p></div><div class="img"><img src="img/live.jpg" alt="เคอร์เซอร์ของผู้ใช้อีกคนบน Designer" loading="lazy" width="2160" height="1290"></div></div>
+      <div class="gal"><div class="txt"><h3>Viewer</h3><p>เปิดรายงานบนเว็บ ค้นหาข้อความ, สารบัญ, กรองด้วยพารามิเตอร์, คลิกหัวคอลัมน์เพื่อเรียง, ส่งออกได้ทุกรูปแบบ</p></div><div class="img"><img src="img/viewer.jpg" alt="Viewer" loading="lazy" width="2160" height="1290"></div></div>
+      <div class="gal"><div class="txt"><h3>แดชบอร์ด</h3><p>KPI, กราฟ, ตาราง, แผนที่ บนหน้าเดียว คลิกส่วนของกราฟเพื่อกรองทั้งแดชบอร์ด</p></div><div class="img"><img src="img/dashboard.jpg" alt="แดชบอร์ดยอดขาย" loading="lazy" width="2160" height="1290"></div></div>
+      <div class="gal"><div class="txt"><h3>แปลภาษารายงาน</h3><p>ระบบดึงข้อความทั้งหมดในรายงานมาให้แปลเป็นตาราง ข้อมูลและสูตรไม่ถูกแปลผิด</p></div><div class="img"><img src="img/translate.jpg" alt="หน้าต่างแปลภาษา" loading="lazy" width="2160" height="1290"></div></div>
+      <div class="gal"><div class="txt"><h3>หน้าแรก</h3><p>รายงานจัดเป็นโฟลเดอร์ นำเข้า Excel/PDF/JSON, ตั้งเวลาส่ง, จัดการผู้ใช้และสิทธิ์</p></div><div class="img"><img src="img/home.jpg" alt="หน้าแรก" loading="lazy" width="2160" height="1290"></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+  <div class="wrap">
+    <h2>เทียบกับโปรแกรมรายงานยอดนิยม</h2>
+    <p class="sub">สิ่งที่งานในไทยใช้บ่อย</p>
+    <div class="cmpwrap">
+    <table class="cmp">
+      <tr><th></th><th>Thai Report</th><th>Stimulsoft / JasperReports</th></tr>
+      <tr><td>ตัดคำ/สระ/วรรณยุกต์ไทย</td><td class="ok">ถูกต้องโดยไม่ต้องตั้งค่า</td><td>ต้องหาฟอนต์และตั้งค่าเอง บางกรณีตัดคำผิด</td></tr>
+      <tr><td>ปี พ.ศ., จำนวนเงินตัวอักษร, เลขไทย</td><td class="ok">ฟังก์ชันในตัว</td><td>เขียนสูตร/โค้ดเอง</td></tr>
+      <tr><td>แผนที่ประเทศไทย (จังหวัด/อำเภอ)</td><td class="ok">มีในตัว</td><td>ต้องหาข้อมูลแผนที่เอง</td></tr>
+      <tr><td>นำเข้าแม่แบบ Excel / PDF ของลูกค้า</td><td class="ok">มี</td><td>ทำใหม่ทั้งหมด</td></tr>
+      <tr><td>พรีวิวสดขณะออกแบบ, แก้พร้อมกันหลายคน</td><td class="ok">มี</td><td>ต้องกด Preview ทีละครั้ง</td></tr>
+      <tr><td>รูปแบบแม่แบบ</td><td class="ok">JSON อ่านง่าย เก็บใน git ได้</td><td>XML / ไฟล์เฉพาะโปรแกรม</td></tr>
+      <tr><td>ติดตั้ง</td><td class="ok">คำสั่งเดียว ไม่ต้องลง Java</td><td>ต้องมี JVM หรือ .NET และไลเซนส์</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>ติดตั้งในเครื่อง</h2>
+    <p class="sub">ต้องมี <a href="https://bun.sh">Bun</a> และ Google Chrome (หรือ Edge) — หน้านี้เป็นเดโม โปรแกรมเต็มรันเป็นเซิร์ฟเวอร์ในเครื่องหรือในองค์กร</p>
+    <div class="install">
+      <div class="card"><h3>Windows</h3><p>ดับเบิลคลิก <code>start.cmd</code> ในโฟลเดอร์โปรแกรม หรือรันใน cmd:</p>
+<pre>powershell -c "irm bun.sh/install.ps1 | iex"
+:: ปิดแล้วเปิด cmd ใหม่
+cd /d D:\thai-report
+bun install
+bun run start</pre></div>
+      <div class="card"><h3>macOS / Linux</h3><p>รัน <code>./start.sh</code> หรือ:</p>
+<pre>curl -fsSL https://bun.sh/install | bash
+cd thai-report
+bun install
+bun run start</pre></div>
+    </div>
+    <p class="sub" style="margin-top:18px">จากนั้นเปิด <code>http://localhost:3000</code> ครั้งแรกจะให้ตั้งบัญชีผู้ดูแลระบบ</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Thai Report · เดโมสร้างจากโปรแกรมจริง · ข้อมูลในตัวอย่างเป็นข้อมูลสมมติ · ขอบเขตแผนที่: OpenGISData-Thailand (CC BY 4.0) · ฟอนต์ Sarabun (OFL)</div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb = document.getElementById("lb");
+  document.querySelectorAll(".gal .img img, .shot img").forEach((img) => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on"); }));
+  lb.addEventListener("click", () => lb.classList.remove("on"));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("on"); });
+</script>
+</body>
+</html>
