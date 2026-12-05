@@ -78,6 +78,8 @@
   table.cmp td:first-child { font-weight: 600; }
   .ok { color: #16a34a; font-weight: 700; }
   .install { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .install > .card, .gal > * { min-width: 0; }
+  .card p code { overflow-wrap: anywhere; }
   pre { background: #0b1220; color: #dbe4f3; padding: 16px 18px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.55; margin: 8px 0 0; }
   footer { padding: 36px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
   .lightbox { position: fixed; inset: 0; background: #000c; display: none; place-items: center; z-index: 50; padding: 20px; cursor: zoom-out; }
@@ -104,6 +106,7 @@
       <a class="link" href="#examples">ตัวอย่างรายงาน</a>
       <a class="link" href="#features">ความสามารถ</a>
       <a class="link" href="#screens">หน้าจอ</a>
+      <a class="link" href="#api">API</a>
       <a class="link" href="#install">ติดตั้ง</a>
     </nav>
     <div class="hero-grid">
@@ -168,6 +171,7 @@
       <div class="feat"><div class="ic">🌐</div><h3>หลายภาษา</h3><p>แม่แบบเดียวออกได้หลายภาษา แปลในตาราง ส่งออก/นำเข้า CSV ให้นักแปล</p></div>
       <div class="feat"><div class="ic">🔌</div><h3>แหล่งข้อมูล</h3><p>JSON, CSV, REST API, SQL (SQLite/Postgres/MySQL), master-detail, คอลัมน์คำนวณ, cache</p></div>
       <div class="feat"><div class="ic">🔐</div><h3>ผู้ใช้และสิทธิ์</h3><p>admin/editor/viewer, สิทธิ์ระดับโฟลเดอร์และรายรายงาน, ประวัติเวอร์ชันว่าใครแก้</p></div>
+      <div class="feat"><div class="ic">🧩</div><h3>API + เอกสารอัตโนมัติ</h3><p>ระบบอื่นส่งข้อมูลมาสร้าง PDF/Excel ได้ ทุกรายงานมีเอกสาร OpenAPI (Swagger) สร้างให้เองเมื่อบันทึก</p></div>
       <div class="feat"><div class="ic">⏰</div><h3>ตั้งเวลาส่งรายงาน</h3><p>cron, ส่งอีเมลแนบไฟล์หรือบันทึกลงโฟลเดอร์, ดูประวัติการส่ง</p></div>
     </div>
   </div>
@@ -188,7 +192,50 @@
   </div>
 </section>
 
-<section style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+<section id="api" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+  <div class="wrap">
+    <h2>ใช้จากระบบของคุณผ่าน API</h2>
+    <p class="sub">ออกแบบรายงานครั้งเดียว แล้วให้เว็บ แอป หรืองาน batch ส่งข้อมูลมาสร้างไฟล์ได้ทันที — ทุกรายงานที่บันทึกมี<strong>เอกสาร API (OpenAPI / Swagger) สร้างให้อัตโนมัติ</strong> บอกพารามิเตอร์ หน้าตาข้อมูลที่ต้องส่ง และกดทดลองเรียกได้ในหน้าเอกสาร</p>
+    <div class="gal" style="margin-bottom:28px">
+      <div class="txt"><h3>เอกสาร API ของแต่ละรายงาน</h3><p>กดปุ่ม <b>API</b> ใน Designer หรือบนการ์ดรายงาน ได้หน้าเอกสารพร้อมตัวอย่าง request ที่สร้างจากข้อมูลจริงของรายงาน นำไฟล์ <code>openapi.json</code> ไปสร้าง client ด้วย Postman, NSwag หรือ openapi-generator ได้</p>
+        <p><a class="btn primary" href="api/" style="display:inline-flex">ดูตัวอย่างเอกสาร API →</a></p></div>
+      <div class="img"><img src="img/api-docs.jpg" alt="หน้าเอกสาร API ของใบแจ้งหนี้" loading="lazy" width="2160" height="1290"></div>
+    </div>
+    <div class="install">
+      <div class="card"><h3>curl</h3><p>ส่งใบแจ้งหนี้ของคุณ ได้ PDF กลับมา</p>
+<pre>curl -X POST http://localhost:3000/api/reports/invoice/render \
+  -H "Authorization: Bearer $REPORT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"format":"pdf","data":{"invoices":[{
+        "no":"IV-0001","date":"2026-12-06",
+        "customer":{"name":"บริษัท ตัวอย่าง จำกัด"},
+        "items":[{"name":"ค่าบริการ","qty":1,"price":45000}]}]}}' \
+  -o invoice.pdf</pre></div>
+      <div class="card"><h3>JavaScript</h3><p>Node, Bun, Deno หรือเบราว์เซอร์</p>
+<pre>const res = await fetch(`${BASE}/api/reports/invoice/render`, {
+  method: "POST",
+  headers: { "content-type": "application/json",
+             authorization: `Bearer ${TOKEN}` },
+  body: JSON.stringify({ format: "xlsx",
+    params: { lang: "en" },
+    data: { invoices: [invoice] } }),
+});
+const file = await res.arrayBuffer();   // Excel ภาษาอังกฤษ</pre></div>
+      <div class="card"><h3>Python</h3><p>ไม่ต้องลงไลบรารีเพิ่ม</p>
+<pre>import json, urllib.request
+req = urllib.request.Request(
+    f"{BASE}/api/reports/invoice/render",
+    data=json.dumps({"format": "docx",
+        "data": {"invoices": [invoice]}}).encode(),
+    headers={"Content-Type": "application/json",
+             "Authorization": f"Bearer {TOKEN}"})
+open("invoice.docx", "wb").write(urllib.request.urlopen(req).read())</pre></div>
+      <div class="card"><h3>รูปแบบที่ได้</h3><p><code>format</code>: <code>pdf</code>, <code>pdfa</code> (เก็บถาวร), <code>xlsx</code>, <code>ods</code>, <code>docx</code>, <code>pptx</code>, <code>csv</code>, <code>txt</code>, <code>html</code>, <code>png</code>, <code>jpg</code><br><br>ส่งหลายแถว = หลายหน้าในไฟล์เดียว เช่นใบแจ้งหนี้ 50 ใบ<br><br>ลิงก์ดาวน์โหลดแบบง่าย: <code>GET /api/render/sales/pdf?from=2026-10-01</code><br><br>มีตัวอย่าง C# ด้วยในโปรแกรม (<code>examples/api</code>)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
   <div class="wrap">
     <h2>เทียบกับโปรแกรมรายงานยอดนิยม</h2>
     <p class="sub">สิ่งที่งานในไทยใช้บ่อย</p>
@@ -200,6 +247,7 @@
       <tr><td>แผนที่ประเทศไทย (จังหวัด/อำเภอ)</td><td class="ok">มีในตัว</td><td>ต้องหาข้อมูลแผนที่เอง</td></tr>
       <tr><td>นำเข้าแม่แบบ Excel / PDF ของลูกค้า</td><td class="ok">มี</td><td>ทำใหม่ทั้งหมด</td></tr>
       <tr><td>พรีวิวสดขณะออกแบบ, แก้พร้อมกันหลายคน</td><td class="ok">มี</td><td>ต้องกด Preview ทีละครั้ง</td></tr>
+      <tr><td>เอกสาร API ของแต่ละรายงาน</td><td class="ok">OpenAPI สร้างให้อัตโนมัติเมื่อบันทึก</td><td>เขียน/ดูแลเอกสารเอง</td></tr>
       <tr><td>รูปแบบแม่แบบ</td><td class="ok">JSON อ่านง่าย เก็บใน git ได้</td><td>XML / ไฟล์เฉพาะโปรแกรม</td></tr>
       <tr><td>ติดตั้ง</td><td class="ok">คำสั่งเดียว ไม่ต้องลง Java</td><td>ต้องมี JVM หรือ .NET และไลเซนส์</td></tr>
     </table>
@@ -207,7 +255,7 @@
   </div>
 </section>
 
-<section id="install">
+<section id="install" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
     <h2>ติดตั้งในเครื่อง</h2>
     <p class="sub">ต้องมี <a href="https://bun.sh">Bun</a> และ Google Chrome (หรือ Edge) — หน้านี้เป็นเดโม โปรแกรมเต็มรันเป็นเซิร์ฟเวอร์ในเครื่องหรือในองค์กร</p>

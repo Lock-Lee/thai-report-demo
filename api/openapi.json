@@ -1,0 +1,1457 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Thai Report API",
+  "version": "1.0",
+  "description": "สร้างรายงานเป็นไฟล์ PDF / Excel / Word ฯลฯ จากรายงานที่ออกแบบไว้ — เอกสารนี้สร้างอัตโนมัติจากรายงานที่บันทึกไว้ รายงานใหม่หรือที่แก้ไขจะขึ้นที่นี่เองหลังบันทึก\n\nยืนยันตัวตนด้วย `Authorization: Bearer <token>` (service token `REPORT_TOKEN` หรือ token จาก `/api/login`) หรือ cookie หลังล็อกอินในเบราว์เซอร์"
+ },
+ "servers": [
+  {
+   "url": "http://localhost:3000",
+   "description": "เซิร์ฟเวอร์ Thai Report ในเครื่องของคุณ"
+  }
+ ],
+ "security": [
+  {
+   "bearer": []
+  },
+  {
+   "cookie": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "ยอดขายรายจังหวัด (province)",
+   "description": "แผนที่ประเทศไทยรายจังหวัดและรายภาค พร้อมข้อความ rich text · โฟลเดอร์: ตัวอย่าง"
+  },
+  {
+   "name": "รายงานยอดขายตามภูมิภาค (sales)",
+   "description": "ยอดขายแยกตามภูมิภาค พร้อมกราฟ, CrossTab, ยอดรวมต่อหน้า และ drill-down · โฟลเดอร์: ตัวอย่าง"
+  },
+  {
+   "name": "ใบแจ้งหนี้/ใบกำกับภาษี (invoice)",
+   "description": "ใบแจ้งหนี้/ใบกำกับภาษี แบบ master-detail หนึ่งใบต่อหน้า พร้อม barcode, QR และจำนวนเงินตัวอักษร · โฟลเดอร์: ตัวอย่าง"
+  },
+  {
+   "name": "ทั่วไป",
+   "description": "เข้าสู่ระบบและรายการรายงาน"
+  }
+ ],
+ "paths": {
+  "/api/reports/province/render": {
+   "post": {
+    "tags": [
+     "ยอดขายรายจังหวัด (province)"
+    ],
+    "operationId": "render_province",
+    "summary": "สร้าง “ยอดขายรายจังหวัด” จากข้อมูลที่ส่งมา",
+    "description": "แผนที่ประเทศไทยรายจังหวัดและรายภาค พร้อมข้อความ rich text\n\nส่ง `data` เพื่อใช้ข้อมูลของคุณเอง หรือไม่ส่งเพื่อใช้ข้อมูลที่รายงานตั้งไว้",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "format": {
+          "type": "string",
+          "enum": [
+           "pdf",
+           "pdfa",
+           "xlsx",
+           "ods",
+           "docx",
+           "pptx",
+           "csv",
+           "txt",
+           "html",
+           "png",
+           "jpg"
+          ],
+          "default": "pdf",
+          "description": "pdfa = PDF/A-2b สำหรับเก็บถาวร"
+         },
+         "params": {
+          "type": "object",
+          "description": "พารามิเตอร์ของรายงาน",
+          "properties": {
+           "top": {
+            "type": "number",
+            "default": 15,
+            "description": "จำนวนจังหวัดในตาราง"
+           }
+          },
+          "required": []
+         },
+         "data": {
+          "type": "object",
+          "description": "แถวข้อมูลแยกตามชื่อแหล่งข้อมูล (prov, dist) ใช้แทนข้อมูลที่รายงานโหลดเอง แหล่งที่ไม่ได้ส่งมา รายงานโหลดตามปกติ",
+          "properties": {
+           "prov": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “prov” (json)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "code": {
+               "type": "string",
+               "examples": [
+                "10"
+               ]
+              },
+              "province": {
+               "type": "string",
+               "examples": [
+                "กรุงเทพมหานคร"
+               ]
+              },
+              "region": {
+               "type": "string",
+               "examples": [
+                "ภาคกลาง"
+               ]
+              },
+              "customers": {
+               "type": "number",
+               "examples": [
+                3601
+               ]
+              },
+              "sales": {
+               "type": "number",
+               "examples": [
+                10666093
+               ]
+              }
+             }
+            }
+           },
+           "dist": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “dist” (inline)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "district": {
+               "type": "string",
+               "examples": [
+                "บางรัก"
+               ]
+              },
+              "province": {
+               "type": "string",
+               "examples": [
+                "กรุงเทพมหานคร"
+               ]
+              },
+              "amount": {
+               "type": "number",
+               "examples": [
+                411000
+               ]
+              }
+             }
+            }
+           }
+          },
+          "additionalProperties": false
+         },
+         "filename": {
+          "type": "string",
+          "description": "ชื่อไฟล์ที่ต้องการ"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "layout",
+           "data"
+          ],
+          "description": "Excel/CSV: หน้าตาเหมือนรายงาน หรือตารางข้อมูลล้วน"
+         },
+         "sign": {
+          "type": "boolean",
+          "description": "ลงลายมือชื่อดิจิทัล (ต้องตั้ง SIGN_P12 ที่เซิร์ฟเวอร์)"
+         }
+        }
+       },
+       "example": {
+        "format": "pdf",
+        "params": {
+         "top": 15
+        },
+        "data": {
+         "prov": [
+          {
+           "code": "10",
+           "province": "กรุงเทพมหานคร",
+           "region": "ภาคกลาง",
+           "customers": 3601,
+           "sales": 10666093
+          }
+         ],
+         "dist": [
+          {
+           "district": "บางรัก",
+           "province": "กรุงเทพมหานคร",
+           "amount": 411000
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/render/province/{format}": {
+   "get": {
+    "tags": [
+     "ยอดขายรายจังหวัด (province)"
+    ],
+    "operationId": "download_province",
+    "summary": "ลิงก์ดาวน์โหลด “ยอดขายรายจังหวัด” (ใช้ข้อมูลที่รายงานตั้งไว้)",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pdf",
+        "pdfa",
+        "xlsx",
+        "ods",
+        "docx",
+        "pptx",
+        "csv",
+        "txt",
+        "html",
+        "png",
+        "jpg"
+       ],
+       "default": "pdf"
+      }
+     },
+     {
+      "name": "top",
+      "in": "query",
+      "required": false,
+      "description": "จำนวนจังหวัดในตาราง · ไม่ส่ง = 15",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "layout",
+        "data"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/reports/sales/render": {
+   "post": {
+    "tags": [
+     "รายงานยอดขายตามภูมิภาค (sales)"
+    ],
+    "operationId": "render_sales",
+    "summary": "สร้าง “รายงานยอดขายตามภูมิภาค” จากข้อมูลที่ส่งมา",
+    "description": "ยอดขายแยกตามภูมิภาค พร้อมกราฟ, CrossTab, ยอดรวมต่อหน้า และ drill-down\n\nส่ง `data` เพื่อใช้ข้อมูลของคุณเอง หรือไม่ส่งเพื่อใช้ข้อมูลที่รายงานตั้งไว้",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "format": {
+          "type": "string",
+          "enum": [
+           "pdf",
+           "pdfa",
+           "xlsx",
+           "ods",
+           "docx",
+           "pptx",
+           "csv",
+           "txt",
+           "html",
+           "png",
+           "jpg"
+          ],
+          "default": "pdf",
+          "description": "pdfa = PDF/A-2b สำหรับเก็บถาวร"
+         },
+         "params": {
+          "type": "object",
+          "description": "พารามิเตอร์ของรายงาน",
+          "properties": {
+           "company": {
+            "type": "string",
+            "default": "บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+            "description": "ชื่อบริษัท"
+           },
+           "from": {
+            "type": "string",
+            "format": "date",
+            "default": "2026-10-01",
+            "description": "ตั้งแต่วันที่"
+           },
+           "to": {
+            "type": "string",
+            "format": "date",
+            "default": "2026-12-31",
+            "description": "ถึงวันที่"
+           },
+           "regionFilter": {
+            "type": "string",
+            "description": "ภูมิภาค"
+           }
+          },
+          "required": []
+         },
+         "data": {
+          "type": "object",
+          "description": "แถวข้อมูลแยกตามชื่อแหล่งข้อมูล (sales) ใช้แทนข้อมูลที่รายงานโหลดเอง แหล่งที่ไม่ได้ส่งมา รายงานโหลดตามปกติ",
+          "properties": {
+           "sales": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “sales” (json)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "docNo": {
+               "type": "string",
+               "examples": [
+                "INV-202610-0058"
+               ]
+              },
+              "date": {
+               "type": "string",
+               "format": "date",
+               "examples": [
+                "2026-10-02"
+               ]
+              },
+              "month": {
+               "type": "number",
+               "examples": [
+                10
+               ]
+              },
+              "region": {
+               "type": "string",
+               "examples": [
+                "ภาคเหนือ"
+               ]
+              },
+              "customer": {
+               "type": "string",
+               "examples": [
+                "บริษัท ภูเก็ตมารีน จำกัด"
+               ]
+              },
+              "category": {
+               "type": "string",
+               "examples": [
+                "เครือข่าย"
+               ]
+              },
+              "product": {
+               "type": "string",
+               "examples": [
+                "เราเตอร์ Wi-Fi 7"
+               ]
+              },
+              "qty": {
+               "type": "number",
+               "examples": [
+                8
+               ]
+              },
+              "price": {
+               "type": "number",
+               "examples": [
+                6990
+               ]
+              },
+              "amount": {
+               "type": "number",
+               "examples": [
+                55920
+               ]
+              }
+             }
+            }
+           }
+          },
+          "additionalProperties": false
+         },
+         "filename": {
+          "type": "string",
+          "description": "ชื่อไฟล์ที่ต้องการ"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "layout",
+           "data"
+          ],
+          "description": "Excel/CSV: หน้าตาเหมือนรายงาน หรือตารางข้อมูลล้วน"
+         },
+         "sign": {
+          "type": "boolean",
+          "description": "ลงลายมือชื่อดิจิทัล (ต้องตั้ง SIGN_P12 ที่เซิร์ฟเวอร์)"
+         }
+        }
+       },
+       "example": {
+        "format": "pdf",
+        "params": {
+         "company": "บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+         "from": "2026-10-01",
+         "to": "2026-12-31"
+        },
+        "data": {
+         "sales": [
+          {
+           "docNo": "INV-202610-0058",
+           "date": "2026-10-02",
+           "month": 10,
+           "region": "ภาคเหนือ",
+           "customer": "บริษัท ภูเก็ตมารีน จำกัด",
+           "category": "เครือข่าย",
+           "product": "เราเตอร์ Wi-Fi 7",
+           "qty": 8,
+           "price": 6990,
+           "amount": 55920
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/render/sales/{format}": {
+   "get": {
+    "tags": [
+     "รายงานยอดขายตามภูมิภาค (sales)"
+    ],
+    "operationId": "download_sales",
+    "summary": "ลิงก์ดาวน์โหลด “รายงานยอดขายตามภูมิภาค” (ใช้ข้อมูลที่รายงานตั้งไว้)",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pdf",
+        "pdfa",
+        "xlsx",
+        "ods",
+        "docx",
+        "pptx",
+        "csv",
+        "txt",
+        "html",
+        "png",
+        "jpg"
+       ],
+       "default": "pdf"
+      }
+     },
+     {
+      "name": "company",
+      "in": "query",
+      "required": false,
+      "description": "ชื่อบริษัท · ไม่ส่ง = บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "description": "ตั้งแต่วันที่ · ไม่ส่ง = 2026-10-01",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "description": "ถึงวันที่ · ไม่ส่ง = 2026-12-31",
+      "schema": {
+       "type": "string",
+       "format": "date"
+      }
+     },
+     {
+      "name": "regionFilter",
+      "in": "query",
+      "required": false,
+      "description": "ภูมิภาค",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "layout",
+        "data"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/reports/invoice/render": {
+   "post": {
+    "tags": [
+     "ใบแจ้งหนี้/ใบกำกับภาษี (invoice)"
+    ],
+    "operationId": "render_invoice",
+    "summary": "สร้าง “ใบแจ้งหนี้/ใบกำกับภาษี” จากข้อมูลที่ส่งมา",
+    "description": "ใบแจ้งหนี้/ใบกำกับภาษี แบบ master-detail หนึ่งใบต่อหน้า พร้อม barcode, QR และจำนวนเงินตัวอักษร\n\nส่ง `data` เพื่อใช้ข้อมูลของคุณเอง หรือไม่ส่งเพื่อใช้ข้อมูลที่รายงานตั้งไว้",
+    "requestBody": {
+     "required": false,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "format": {
+          "type": "string",
+          "enum": [
+           "pdf",
+           "pdfa",
+           "xlsx",
+           "ods",
+           "docx",
+           "pptx",
+           "csv",
+           "txt",
+           "html",
+           "png",
+           "jpg"
+          ],
+          "default": "pdf",
+          "description": "pdfa = PDF/A-2b สำหรับเก็บถาวร"
+         },
+         "params": {
+          "type": "object",
+          "description": "พารามิเตอร์ของรายงาน",
+          "properties": {
+           "seller": {
+            "type": "string",
+            "default": "บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+            "description": "ผู้ขาย"
+           },
+           "sellerAddress": {
+            "type": "string",
+            "default": "123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10000"
+           },
+           "sellerTaxId": {
+            "type": "string",
+            "default": "0105569000001",
+            "description": "เลขผู้เสียภาษีผู้ขาย"
+           },
+           "vatRate": {
+            "type": "number",
+            "default": 0.07,
+            "description": "อัตรา VAT"
+           },
+           "lang": {
+            "type": "string",
+            "enum": [
+             "th",
+             "en"
+            ],
+            "description": "ภาษาของรายงาน"
+           }
+          },
+          "required": []
+         },
+         "data": {
+          "type": "object",
+          "description": "แถวข้อมูลแยกตามชื่อแหล่งข้อมูล (invoices) ใช้แทนข้อมูลที่รายงานโหลดเอง แหล่งที่ไม่ได้ส่งมา รายงานโหลดตามปกติ",
+          "properties": {
+           "invoices": {
+            "type": "array",
+            "description": "แหล่งข้อมูล “invoices” (json)",
+            "items": {
+             "type": "object",
+             "properties": {
+              "no": {
+               "type": "string",
+               "examples": [
+                "IV2026-12-0001"
+               ]
+              },
+              "date": {
+               "type": "string",
+               "format": "date",
+               "examples": [
+                "2026-12-03"
+               ]
+              },
+              "due": {
+               "type": "string",
+               "format": "date",
+               "examples": [
+                "2027-01-02"
+               ]
+              },
+              "po": {
+               "type": "string",
+               "examples": [
+                "PO-88123"
+               ]
+              },
+              "customer": {
+               "type": "object",
+               "properties": {
+                "name": {
+                 "type": "string",
+                 "examples": [
+                  "บริษัท สยามเทรดดิ้ง จำกัด (สำนักงานใหญ่)"
+                 ]
+                },
+                "address": {
+                 "type": "string",
+                 "examples": [
+                  "99/9 ถนนพระราม 9 แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพมหานคร 10310"
+                 ]
+                },
+                "taxId": {
+                 "type": "string",
+                 "examples": [
+                  "0105556012345"
+                 ]
+                }
+               }
+              },
+              "discount": {
+               "type": "number",
+               "examples": [
+                1500
+               ]
+              },
+              "items": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "code": {
+                  "type": "string",
+                  "examples": [
+                   "NB-14I7"
+                  ]
+                 },
+                 "name": {
+                  "type": "string",
+                  "examples": [
+                   "โน้ตบุ๊ก 14 นิ้ว Core i7 RAM 16GB SSD 512GB"
+                  ]
+                 },
+                 "qty": {
+                  "type": "number",
+                  "examples": [
+                   3
+                  ]
+                 },
+                 "unit": {
+                  "type": "string",
+                  "examples": [
+                   "เครื่อง"
+                  ]
+                 },
+                 "price": {
+                  "type": "number",
+                  "examples": [
+                   32900
+                  ]
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "additionalProperties": false
+         },
+         "filename": {
+          "type": "string",
+          "description": "ชื่อไฟล์ที่ต้องการ"
+         },
+         "mode": {
+          "type": "string",
+          "enum": [
+           "layout",
+           "data"
+          ],
+          "description": "Excel/CSV: หน้าตาเหมือนรายงาน หรือตารางข้อมูลล้วน"
+         },
+         "sign": {
+          "type": "boolean",
+          "description": "ลงลายมือชื่อดิจิทัล (ต้องตั้ง SIGN_P12 ที่เซิร์ฟเวอร์)"
+         }
+        }
+       },
+       "example": {
+        "format": "pdf",
+        "params": {
+         "seller": "บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+         "sellerAddress": "123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10000",
+         "sellerTaxId": "0105569000001",
+         "vatRate": 0.07
+        },
+        "data": {
+         "invoices": [
+          {
+           "no": "IV2026-12-0001",
+           "date": "2026-12-03",
+           "due": "2027-01-02",
+           "po": "PO-88123",
+           "customer": {
+            "name": "บริษัท สยามเทรดดิ้ง จำกัด (สำนักงานใหญ่)",
+            "address": "99/9 ถนนพระราม 9 แขวงห้วยขวาง เขตห้วยขวาง กรุงเทพมหานคร 10310",
+            "taxId": "0105556012345"
+           },
+           "discount": 1500,
+           "items": [
+            {
+             "code": "NB-14I7",
+             "name": "โน้ตบุ๊ก 14 นิ้ว Core i7 RAM 16GB SSD 512GB",
+             "qty": 3,
+             "unit": "เครื่อง",
+             "price": 32900
+            }
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/render/invoice/{format}": {
+   "get": {
+    "tags": [
+     "ใบแจ้งหนี้/ใบกำกับภาษี (invoice)"
+    ],
+    "operationId": "download_invoice",
+    "summary": "ลิงก์ดาวน์โหลด “ใบแจ้งหนี้/ใบกำกับภาษี” (ใช้ข้อมูลที่รายงานตั้งไว้)",
+    "parameters": [
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "pdf",
+        "pdfa",
+        "xlsx",
+        "ods",
+        "docx",
+        "pptx",
+        "csv",
+        "txt",
+        "html",
+        "png",
+        "jpg"
+       ],
+       "default": "pdf"
+      }
+     },
+     {
+      "name": "seller",
+      "in": "query",
+      "required": false,
+      "description": "ผู้ขาย · ไม่ส่ง = บริษัท ตัวอย่างเทคโนโลยี จำกัด",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sellerAddress",
+      "in": "query",
+      "required": false,
+      "description": "(ซ่อนในฟอร์ม) · ไม่ส่ง = 123/45 ถนนตัวอย่าง แขวงตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร 10…",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sellerTaxId",
+      "in": "query",
+      "required": false,
+      "description": "เลขผู้เสียภาษีผู้ขาย · ไม่ส่ง = 0105569000001",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "vatRate",
+      "in": "query",
+      "required": false,
+      "description": "อัตรา VAT · ไม่ส่ง = 0.07",
+      "schema": {
+       "type": "number"
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "th",
+        "en"
+       ],
+       "description": "ภาษาของรายงาน"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "layout",
+        "data"
+       ]
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "ไฟล์รายงาน",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.oasis.opendocument.spreadsheet": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/plain": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/png": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       },
+       "image/jpeg": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     }
+    }
+   }
+  },
+  "/api/login": {
+   "post": {
+    "tags": [
+     "ทั่วไป"
+    ],
+    "summary": "เข้าสู่ระบบ ได้ token สำหรับ Authorization: Bearer",
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "username",
+         "password"
+        ],
+        "properties": {
+         "username": {
+          "type": "string"
+         },
+         "password": {
+          "type": "string",
+          "format": "password"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "สำเร็จ",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "token": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     }
+    }
+   }
+  },
+  "/api/templates": {
+   "get": {
+    "tags": [
+     "ทั่วไป"
+    ],
+    "summary": "รายการรายงานที่มีสิทธิ์เห็น",
+    "responses": {
+     "200": {
+      "description": "รายการ",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "id": {
+            "type": "string"
+           },
+           "name": {
+            "type": "string"
+           },
+           "kind": {
+            "type": "string"
+           },
+           "folder": {
+            "type": "string"
+           },
+           "updated_at": {
+            "type": "string",
+            "format": "date-time"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "REPORT_TOKEN หรือ token จาก /api/login"
+   },
+   "cookie": {
+    "type": "apiKey",
+    "in": "cookie",
+    "name": "trs"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "responses": {
+   "BadRequest": {
+    "description": "ข้อมูลผิดรูปแบบ",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Unauthorized": {
+    "description": "ไม่ได้เข้าสู่ระบบ / token ไม่ถูกต้อง",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "NotFound": {
+    "description": "ไม่พบรายงาน หรือไม่มีสิทธิ์",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   }
+  }
+ }
+}
