@@ -105,6 +105,22 @@
   .step .links a.p { background: var(--brand); border-color: var(--brand); color: #fff; }
   .flow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: -8px 0 26px; color: var(--muted); font-weight: 600; }
   .flow span { background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 99px; color: var(--ink); }
+  .build { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .vid { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px #0f172a33; background: #0b1220; }
+  .vid video { display: block; width: 100%; height: auto; }
+  .bsteps { margin: 0; padding-left: 0; list-style: none; counter-reset: b; display: grid; gap: 14px; }
+  .bsteps li { counter-increment: b; position: relative; padding-left: 44px; color: var(--muted); font-size: 16px; }
+  .bsteps li b { color: var(--ink); }
+  .bsteps li::before { content: counter(b); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+  .adv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .advc { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .advimg { aspect-ratio: 16 / 9; overflow: hidden; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+  .advimg img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; cursor: zoom-in; }
+  .advt { padding: 16px 18px 18px; }
+  .advt h3 { margin: 0 0 6px; font-size: 19px; }
+  .advt p { margin: 0; color: var(--muted); font-size: 15px; }
+  .advt p.vs { margin-top: 10px; font-size: 14px; padding: 8px 12px; border-radius: 9px; background: color-mix(in srgb, var(--brand) 7%, transparent); color: var(--ink); }
+  @media (max-width: 860px) { .build, .adv { grid-template-columns: 1fr; } }
   @media (max-width: 860px) { .walk { grid-template-columns: 1fr; } }
   @media (max-width: 860px) {
     .hero-grid, .gal, .gal:nth-child(even), .install { grid-template-columns: 1fr; }
@@ -124,7 +140,9 @@
     <nav>
       <a class="logo" href="#"><img src="img/icon.svg" alt="" width="34" height="34">Thai Report</a>
       <div class="grow"></div>
+      <a class="link" href="#build">สร้างรายงาน</a>
       <a class="link" href="#customer">แม่แบบลูกค้า</a>
+      <a class="link" href="#better">ดีกว่าตรงไหน</a>
       <a class="link" href="#examples">ตัวอย่างรายงาน</a>
       <a class="link" href="#features">ความสามารถ</a>
       <a class="link" href="#screens">หน้าจอ</a>
@@ -149,6 +167,24 @@
     </div>
   </div>
 </header>
+
+<section id="build" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+  <div class="wrap">
+    <h2>สร้างรายงานใน UI — ไม่ต้องเขียนโค้ด</h2>
+    <p class="sub">บันทึกจากโปรแกรมจริง: สร้างรายงานยอดขายจากไฟล์ข้อมูล จัดกลุ่มตามภาค พร้อมยอดรวม ภายในไม่ถึงนาที</p>
+    <div class="build">
+      <div class="vid"><video src="better/designer-demo.mp4" poster="better/designer-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+      <ol class="bsteps">
+        <li><b>+ รายงานใหม่</b> ตั้งชื่อ แล้วเริ่มด้วยตัวช่วยสร้าง</li>
+        <li><b>อัปโหลดข้อมูล</b> JSON / CSV (หรือเชื่อม REST API, SQL)</li>
+        <li><b>เลือกคอลัมน์</b> ตั้งชื่อหัวตาราง เรียงลำดับ</li>
+        <li><b>จัดกลุ่ม + ยอดรวม</b> เช่น ตามภาค รวมยอดเงิน</li>
+        <li><b>เลือกหน้าตา</b> แนวกระดาษ ธีมสี → ได้รายงานใน Designer พร้อมพรีวิวสด</li>
+        <li><b>เปิดดู / ส่งออก</b> PDF, Excel, Word และอีก 9 รูปแบบ</li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section id="customer">
   <div class="wrap">
@@ -295,23 +331,38 @@ open("invoice.docx", "wb").write(urllib.request.urlopen(req).read())</pre></div>
   </div>
 </section>
 
-<section style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
+<section id="better" style="background: color-mix(in srgb, var(--brand) 4%, var(--bg))">
   <div class="wrap">
-    <h2>เทียบกับโปรแกรมรายงานยอดนิยม</h2>
-    <p class="sub">สิ่งที่งานในไทยใช้บ่อย</p>
-    <div class="cmpwrap">
+    <h2>ทำได้ดีกว่า JasperReports และ Stimulsoft ตรงไหน</h2>
+    <p class="sub">เทียบเฉพาะสิ่งที่ตรวจสอบได้ — ภาพทุกภาพมาจากโปรแกรมจริง</p>
+    <div class="adv">
+      <article class="advc"><div class="advimg"><img src="walkthrough/2-excel-import.jpg" alt="หน้าต่างผลการนำเข้าแม่แบบ Excel" loading="lazy"></div>
+        <div class="advt"><h3>แม่แบบ Excel / PDF ของลูกค้า → รายงานทันที</h3><p>อัปโหลดไฟล์ที่ลูกค้าใช้อยู่ ได้รายงานที่หน้าตาเหมือนต้นฉบับ พร้อมช่องข้อมูล สูตรรวมเงิน และ VAT — PDF แบบฟอร์มใช้เป็นพื้นหลังได้เลย</p><p class="vs">Jasper / Stimulsoft: ต้องจัดวางแม่แบบใหม่ใน Designer</p></div></article>
+      <article class="advc"><div class="advimg"><img src="walkthrough/4-excel-api-docs.jpg" alt="เอกสาร API ที่สร้างอัตโนมัติ" loading="lazy"></div>
+        <div class="advt"><h3>เอกสาร API ของทุกรายงาน สร้างให้อัตโนมัติ</h3><p>บันทึกรายงานแล้วได้ endpoint + เอกสาร OpenAPI ที่บอกพารามิเตอร์และหน้าตาข้อมูลของรายงานนั้น พร้อมตัวอย่างโค้ดหลายภาษาและปุ่มทดลองเรียก</p><p class="vs">Jasper / Stimulsoft: ต้องเขียน API ครอบเองหรือใช้ REST API ทั่วไป และทำเอกสารเอง</p></div></article>
+      <article class="advc"><div class="advimg"><img src="better/live-crop.jpg" alt="เห็นเคอร์เซอร์ของเพื่อนร่วมทีมใน Designer" loading="lazy"></div>
+        <div class="advt"><h3>แก้รายงานพร้อมกันหลายคนแบบสด</h3><p>เห็นเคอร์เซอร์และชิ้นงานที่เพื่อนเลือกอยู่ การแก้ไขขึ้นทันที Undo ย้อนเฉพาะของตัวเอง งานไม่หายแม้เซิร์ฟเวอร์รีสตาร์ท</p><p class="vs">Jasper / Stimulsoft: แก้ไฟล์ทีละคน</p></div></article>
+      <article class="advc"><div class="advimg"><img src="better/designer-crop.jpg" alt="Designer พร้อมพรีวิวสดด้านข้าง" loading="lazy"></div>
+        <div class="advt"><h3>พรีวิวสดด้วยข้อมูลจริงข้างกันขณะออกแบบ</h3><p>แก้ตรงไหน หน้ารายงานจริงด้านขวาอัปเดตตาม ข้อมูลจริงแสดงบน canvas และสูตรบอก error ก่อนรัน</p><p class="vs">Jasper / Stimulsoft: สลับไปแท็บ Preview แล้วกลับมาแก้</p></div></article>
+      <article class="advc"><div class="advimg"><img src="better/thai-text.jpg" alt="ตัวอย่างข้อความไทยในใบแจ้งหนี้" loading="lazy" style="object-fit:contain;object-position:center;background:#fff"></div>
+        <div class="advt"><h3>ภาษาไทยพร้อมใช้ ไม่ต้องตั้งค่า</h3><p>ฟอนต์ไทยฝังใน PDF, ตัดคำไทยตามพจนานุกรม, สระและวรรณยุกต์ไม่ลอย, ปี พ.ศ., จำนวนเงินตัวอักษร และเปลี่ยนเป็นภาษาอังกฤษเองเมื่อแปลรายงาน</p><p class="vs">Jasper: ต้องทำ font extension เพื่อให้ PDF ภาษาไทยถูกต้อง · Stimulsoft: รองรับภาษาไทย (มีฟังก์ชันบาทตัวอักษร)</p></div></article>
+      <article class="advc"><div class="advimg"><img src="img/maps.jpg" alt="แผนที่ยอดขายรายจังหวัดและรายอำเภอ" loading="lazy" style="object-position:40% 30%"></div>
+        <div class="advt"><h3>แผนที่ไทยลึกถึง 928 อำเภอ/เขต</h3><p>ระบายสีตามข้อมูลได้ทั้งระดับภาค จังหวัด และอำเภอ ซูมเฉพาะจังหวัดได้ จับคู่ชื่อไทย/อังกฤษ/รหัสให้เอง</p><p class="vs">Stimulsoft: มีแผนที่ประเทศไทยแต่ไม่มีระดับอำเภอ · Jasper: ไม่มีแผนที่ไทยในตัว</p></div></article>
+    </div>
+    <div class="cmpwrap" style="margin-top:34px">
     <table class="cmp">
-      <tr><th></th><th>Thai Report</th><th>Stimulsoft / JasperReports</th></tr>
-      <tr><td>ตัดคำ/สระ/วรรณยุกต์ไทย</td><td class="ok">ถูกต้องโดยไม่ต้องตั้งค่า</td><td>ต้องหาฟอนต์และตั้งค่าเอง บางกรณีตัดคำผิด</td></tr>
-      <tr><td>ปี พ.ศ., จำนวนเงินตัวอักษร, เลขไทย</td><td class="ok">ฟังก์ชันในตัว</td><td>เขียนสูตร/โค้ดเอง</td></tr>
-      <tr><td>แผนที่ประเทศไทย (จังหวัด/อำเภอ)</td><td class="ok">มีในตัว</td><td>ต้องหาข้อมูลแผนที่เอง</td></tr>
-      <tr><td>นำเข้าแม่แบบ Excel / PDF ของลูกค้า</td><td class="ok">มี</td><td>ทำใหม่ทั้งหมด</td></tr>
-      <tr><td>พรีวิวสดขณะออกแบบ, แก้พร้อมกันหลายคน</td><td class="ok">มี</td><td>ต้องกด Preview ทีละครั้ง</td></tr>
-      <tr><td>เอกสาร API ของแต่ละรายงาน</td><td class="ok">OpenAPI สร้างให้อัตโนมัติเมื่อบันทึก</td><td>เขียน/ดูแลเอกสารเอง</td></tr>
-      <tr><td>รูปแบบแม่แบบ</td><td class="ok">JSON อ่านง่าย เก็บใน git ได้</td><td>XML / ไฟล์เฉพาะโปรแกรม</td></tr>
-      <tr><td>ติดตั้ง</td><td class="ok">คำสั่งเดียว ไม่ต้องลง Java</td><td>ต้องมี JVM หรือ .NET และไลเซนส์</td></tr>
+      <tr><th></th><th>Thai Report</th><th>JasperReports</th><th>Stimulsoft</th></tr>
+      <tr><td>นำเข้าแม่แบบ Excel / PDF ของลูกค้า</td><td class="ok">มี</td><td>จัดวางใหม่เอง</td><td>จัดวางใหม่เอง</td></tr>
+      <tr><td>เอกสาร API (OpenAPI) ต่อรายงาน</td><td class="ok">สร้างอัตโนมัติ</td><td>ไม่มี</td><td>ไม่มี</td></tr>
+      <tr><td>แก้ไขพร้อมกันแบบสด</td><td class="ok">มี</td><td>ไม่มี</td><td>ไม่มี</td></tr>
+      <tr><td>พรีวิวข้างกันขณะออกแบบ</td><td class="ok">อัปเดตสด</td><td>แท็บ Preview</td><td>แท็บ Preview</td></tr>
+      <tr><td>PDF ภาษาไทย</td><td class="ok">พร้อมใช้</td><td>ต้องทำ font extension</td><td class="ok">รองรับ</td></tr>
+      <tr><td>แผนที่ประเทศไทย</td><td class="ok">ภาค / จังหวัด / อำเภอ</td><td>ไม่มีในตัว</td><td>ระดับประเทศ</td></tr>
+      <tr><td>Designer บนเว็บ</td><td class="ok">มี</td><td>Jaspersoft Studio (เดสก์ท็อป)</td><td class="ok">มี</td></tr>
+      <tr><td>ติดตั้ง / ค่าใช้จ่าย</td><td class="ok">Bun คำสั่งเดียว ไม่มีค่าไลเซนส์</td><td>ต้องมี Java</td><td>ไลเซนส์เชิงพาณิชย์</td></tr>
     </table>
     </div>
+    <p class="sub" style="margin-top:18px;font-size:15px">พูดตรงๆ ว่า Jasper และ Stimulsoft ยังเหนือกว่าในเรื่องชุมชนผู้ใช้ จำนวนชนิดแหล่งข้อมูล/ส่วนเสริม และประวัติการใช้งานในองค์กรขนาดใหญ่มาหลายปี · ข้อมูลคู่แข่งอ้างอิงจากเอกสารทางการ ณ ธ.ค. 2569</p>
   </div>
 </section>
 
@@ -347,7 +398,7 @@ bun run start</pre></div>
     document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
     document.querySelectorAll(".walk").forEach((w) => { w.hidden = w.id !== "walk-" + b.dataset.t; });
   }));
-  document.querySelectorAll(".gal .img img, .shot img, .step .shot2 img").forEach((img) => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on"); }));
+  document.querySelectorAll(".gal .img img, .shot img, .step .shot2 img, .advimg img").forEach((img) => img.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("on"); }));
   lb.addEventListener("click", () => lb.classList.remove("on"));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("on"); });
 </script>
